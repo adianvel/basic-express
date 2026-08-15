@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidang Skripsi - Umi Inayatul Hidayah (221111012)</title>
+    <meta name="description" content="Pitch Deck Presentasi Sidang Skripsi: Analisis Performa dan Ketahanan Model Deep Learning untuk Real-Time Object Detection Berbasis Gaussian Noise pada Aplikasi TemanDifa">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for Interactive Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: rgba(18, 24, 38, 0.75);
+            --bg-card-hover: rgba(26, 34, 54, 0.85);
+            --border-glow: rgba(16, 185, 129, 0.25);
+            --border-card: rgba(255, 255, 255, 0.08);
+            
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --primary-light: #34d399;
+            
+            --secondary: #06b6d4;
+            --secondary-glow: rgba(6, 182, 212, 0.4);
+            
+            --accent: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dim: #6b7280;
+            
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            user-select: none;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.03) 0%, transparent 60%);
+        }
+
+        /* Top Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        /* Top Navbar */
+        .navbar {
+            position: fixed;
+            top: 4px;
+            left: 0;
+            right: 0;
+            height: 56px;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 90;
+            background: rgba(7, 9, 14, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-brand-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-card);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+
+        .slide-counter {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-card);
+        }
+
+        /* Presentation Stage */
+        .presentation-stage {
+            position: relative;
+            width: 100vw;
+            height: calc(100vh - 56px - 48px);
+            margin-top: 56px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.97) translateY(10px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+            padding: 2.2rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Slide Components */
+        .slide-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .slide-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            margin-bottom: 0.4rem;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 30%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            font-weight: 400;
+        }
+
+        .slide-body {
+            flex: 1;
+            display: flex;
+            gap: 1.5rem;
+            align-items: stretch;
+            min-height: 0;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            width: 100%;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 1.35rem;
+            backdrop-filter: blur(16px);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-highlight {
+            border-color: var(--border-glow);
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.06), rgba(18, 24, 38, 0.8));
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title i {
+            color: var(--primary);
+        }
+
+        .card-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Metric Callouts */
+        .metric-card {
+            text-align: center;
+            padding: 1.1rem 0.85rem;
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 0.4rem 0 0.2rem 0;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-sub {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            margin-top: 0.2rem;
+        }
+
+        /* Custom Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-card);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.84rem;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-weight: 700;
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid var(--border-card);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+            color: #fff;
+        }
+
+        tr.winner-row td {
+            background: rgba(16, 185, 129, 0.12);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.18rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+        }
+
+        .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--primary-light); border: 1px solid var(--primary); }
+        .badge-cyan { background: rgba(6, 182, 212, 0.2); color: var(--secondary); border: 1px solid var(--secondary); }
+        .badge-purple { background: rgba(139, 92, 246, 0.2); color: #c084fc; border: 1px solid var(--accent); }
+        .badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid var(--warning); }
+
+        /* Chart Wrappers */
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bottom Controls Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: rgba(7, 9, 14, 0.9);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 90;
+        }
+
+        .presenter-info {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-card);
+            color: var(--text-main);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Modal Overlay for Table of Contents & Speaker Notes */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 850px;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .toc-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-card);
+            padding: 0.8rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toc-item:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+
+        .toc-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .toc-text {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* Speaker Notes Panel (Bottom Drawer) */
+        .notes-panel {
+            position: fixed;
+            bottom: 48px;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.95);
+            border-top: 2px solid var(--primary);
+            padding: 1rem 2rem;
+            z-index: 85;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .notes-panel.open {
+            transform: translateY(0);
+        }
+
+        .notes-header {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .notes-body {
+            font-size: 0.88rem;
+            color: #d1d5db;
+            line-height: 1.5;
+        }
+
+        /* Special Hero Cover Design */
+        .hero-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-bg-graphic {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 900px;
+            opacity: 0.15;
+            filter: blur(2px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 950px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, #d1d5db 50%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        .author-box {
+            display: inline-flex;
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-card);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .author-item {
+            text-align: left;
+        }
+
+        .author-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .author-val {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 0.1rem;
+        }
+
+        /* Key Highlights Box */
+        .highlight-box {
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 4px solid var(--primary);
+            padding: 0.85rem 1.1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 0.85rem;
+        }
+
+        .highlight-box p {
+            font-size: 0.86rem;
+            color: #e5e7eb;
+            line-height: 1.5;
+        }
+
+        /* Print Optimization */
+        @media print {
+            body {
+                overflow: visible !important;
+                height: auto !important;
+                background: #fff !important;
+                color: #000 !important;
+            }
+
+            .navbar, .bottom-bar, .progress-container, .notes-panel, .btn-icon, .btn-nav {
+                display: none !important;
+            }
+
+            .presentation-stage {
+                height: auto !important;
+                margin-top: 0 !important;
+            }
+
+            .slide {
+                position: relative !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                page-break-after: always;
+                height: 100vh !important;
+                padding: 2cm !important;
+                background: #fff !important;
+                color: #000 !important;
+            }
+
+            .card {
+                background: #f9fafb !important;
+                border: 1px solid #e5e7eb !important;
+                color: #000 !important;
+            }
+
+            .slide-title {
+                background: none !important;
+                -webkit-text-fill-color: #000 !important;
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-brand-badge">SIDANG SKRIPSI</span>
+            <span>UNIVERSITAS NAHDLATUL ULAMA YOGYAKARTA</span>
+        </div>
+        <div class="nav-controls">
+            <button class="btn-icon" id="btnNotes" title="Speaker Notes (N)" onclick="toggleNotes()">
+                <i data-lucide="file-text"></i>
+            </button>
+            <button class="btn-icon" id="btnToc" title="Daftar Slide (M)" onclick="toggleModal('modalToc')">
+                <i data-lucide="grid"></i>
+            </button>
+            <button class="btn-icon" id="btnFullscreen" title="Fullscreen (F)" onclick="toggleFullscreen()">
+                <i data-lucide="maximize"></i>
+            </button>
+            <div class="slide-counter">
+                <span id="currentSlideNum">1</span> / <span id="totalSlideNum">18</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Presentation Viewport -->
+    <main class="presentation-stage">
+
+        <!-- SLIDE 1: COVER / TITLE SLIDE -->
+        <section class="slide hero-slide active" id="slide-1">
+            <img src="./temandifa_hero_graphic.png" alt="TemanDifa AI" class="hero-bg-graphic">
+            <div class="hero-content">
+                <div class="slide-tag">
+                    <i data-lucide="award"></i> Presentasi Sidang Skripsi — Program Studi Informatika 2026
+                </div>
+                <h1 class="hero-title">
+                    ANALISIS PERFORMA DAN KETAHANAN MODEL DEEP LEARNING UNTUK REAL-TIME OBJECT DETECTION BERBASIS GAUSSIAN NOISE PADA APLIKASI "TemanDifa"
+                </h1>
+                <p style="font-size: 1.05rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 1.5rem auto;">
+                    Evaluasi Komparatif Arsitektur YOLO Nano (v8n, v9t, v10n, 11n, 26n) & Optimisasi Efficiency Score untuk Teknologi Asistif Tunanetra
+                </p>
+
+                <div class="author-box">
+                    <div class="author-item">
+                        <div class="author-label">Peneliti / Penyusun</div>
+                        <div class="author-val">Umi Inayatul Hidayah</div>
+                        <div style="font-size: 0.8rem; color: var(--primary-light); font-family: var(--font-mono);">NIM: 221111012</div>
+                    </div>
+                    <div style="width: 1px; background: var(--border-card);"></div>
+                    <div class="author-item">
+                        <div class="author-label">Dosen Pembimbing</div>
+                        <div class="author-val">Restiadi Bayu Taruno, S.T., M.Eng.</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Prodi Informatika FTI UNU YOGYAKARTA</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: BAB I - LATAR BELAKANG & URGENSI -->
+        <section class="slide" id="slide-2">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="alert-circle"></i> BAB I — PENDAHULUAN</div>
+                <h2 class="slide-title">Latar Belakang & Urgensi Realitas Navigasi Tunanetra</h2>
+                <p class="slide-subtitle">Aplikasi Asistif "TemanDifa" & Ancaman Visual Corruption Derau Sensor Kamera</p>
+            </div>
+            <div class="slide-body grid-3">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="eye-off"></i> Navigasi Tunanetra</div>
+                    <div class="card-text">
+                        <p>Penyandang disabilitas tunanetra menghadapi hambatan fisik besar dalam mengenali rintangan sekitar secara mandiri.</p>
+                        <p style="margin-top: 0.6rem;">Diperlukan teknologi asistif <strong>Real-Time Object Detection</strong> yang presisi untuk mendeteksi rintangan dinamis (manusia, mobil, kursi, tiang).</p>
+                    </div>
+                </div>
+                <div class="card card-highlight">
+                    <div class="card-title"><i data-lucide="smartphone"></i> Aplikasi "TemanDifa"</div>
+                    <div class="card-text">
+                        <p>Inovasi teknologi asistif berbasis mobilitas yang menggabungkan <strong>Computer Vision</strong> edge/server dengan <strong>Umpan Balik Suara (Voice Feedback)</strong> real-time.</p>
+                        <p style="margin-top: 0.6rem;">Model Deep Learning YOLO varian Nano menjadi otak utama pendeteksi objek lingkungan.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i data-lucide="zap-off"></i> Ancaman Gaussian Noise</div>
+                    <div class="card-text">
+                        <p>Kondisi riil pencahayaan rendah (low-light) & sensor kamera smartphone low-end menyebabkan timbulnya <strong>Gaussian Noise</strong>.</p>
+                        <p style="margin-top: 0.6rem;">Derau visual ini menurunkan keandalan model deep learning secara drastis, berisiko mengakibatkan <em>false positive</em> atau kegagalan deteksi berbahaya.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p><strong>Urgensi Penelitian:</strong> Diperlukan studi komparatif kuantitatif mengenai performa dan ketahanan (robustness) arsitektur YOLO varian nano terbaru untuk menjamin keamanan navigasi tunanetra pada aplikasi TemanDifa.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: BAB I - RUMUSAN MASALAH, TUJUAN & BATASAN -->
+        <section class="slide" id="slide-3">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="target"></i> BAB I — FOKUS PENELITIAN</div>
+                <h2 class="slide-title">Rumusan Masalah, Tujuan & Batasan Penelitian</h2>
+                <p class="slide-subtitle">Pertanyaan Kunci Skripsi, Target Capaian Solusi, dan Ruang Lingkup Evaluasi</p>
+            </div>
+            <div class="slide-body grid-3">
+                <div class="card">
+                    <div class="card-title" style="color: var(--warning);"><i data-lucide="help-circle" style="color: var(--warning);"></i> 4 Rumusan Masalah</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem; color: var(--text-muted);">
+                        <li><strong style="color: var(--warning);">1.</strong> Performa baseline 5 YOLO nano (v8n, v9t, v10n, 11n, 26n) pada citra bersih ($\sigma=0$)?</li>
+                        <li><strong style="color: var(--warning);">2.</strong> Pengaruh injeksi Gaussian noise ($\sigma \in \{5..20\}$) terhadap degradasi performa & ketahanan model?</li>
+                        <li><strong style="color: var(--warning);">3.</strong> Model mana yang meraih <em>Efficiency Score</em> (ES) komposit paling optimal?</li>
+                        <li><strong style="color: var(--warning);">4.</strong> Keandalan & latensi model optimal saat diintegrasikan pada TemanDifa via gRPC?</li>
+                    </ul>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title" style="color: var(--primary-light);"><i data-lucide="check-circle-2"></i> 4 Tujuan Utama</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem; color: var(--text-main);">
+                        <li><span style="color: var(--primary); font-weight: 700;">✓</span> Menganalisis mAP@50, Precision, Recall, & FPS baseline kelima model YOLO nano.</li>
+                        <li><span style="color: var(--primary); font-weight: 700;">✓</span> Mengukur Robustness Index ($RI$) & AUDC pada 5 level intensitas derau.</li>
+                        <li><span style="color: var(--primary); font-weight: 700;">✓</span> Menentukan model terbaik berbasis skor komposit Efficiency Score ($ES$).</li>
+                        <li><span style="color: var(--primary); font-weight: 700;">✓</span> Memvalidasi deployment real-time pada arsitektur aplikasi TemanDifa.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title" style="color: var(--secondary);"><i data-lucide="sliders" style="color: var(--secondary);"></i> Batasan Penelitian</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem; color: var(--text-muted);">
+                        <li><span style="color: var(--secondary);">•</span> Dataset: COCO val2017 disaring 4 kelas (Manusia, Mobil, Kursi, Tiang/Rambu).</li>
+                        <li><span style="color: var(--secondary);">•</span> Derau: Additive White Gaussian Noise ($\sigma \in \{0, 5, 10, 15, 20\}$).</li>
+                        <li><span style="color: var(--secondary);">•</span> Hardware Benchmark: Google Colab T4 GPU (16GB VRAM, PyTorch).</li>
+                        <li><span style="color: var(--secondary);">•</span> Protokol Integrasi: Direct gRPC protocol streaming (1.500 frame/level).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: BAB II - TINJAUAN PUSTAKA & RESEARCH GAPS -->
+        <section class="slide" id="slide-4">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="book-open"></i> BAB II — TINJAUAN PUSTAKA</div>
+                <h2 class="slide-title">Tinjauan Pustaka & Identifikasi 3 Research Gaps</h2>
+                <p class="slide-subtitle">Sintesis Literatur Terdahulu & Kebaruan (Novelty) Penelitian Skripsi</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="search"></i> Peta Literatur Terdahulu</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.8rem;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--primary);">
+                            <strong>Teknologi Asistif Tunanetra:</strong> Ikram et al. (2025), Atitallah et al. (2024), Diwan et al. (2023) — Membuktikan efektivitas umpan balik suara & YOLOv8/v5, namun belum menguji ketahanan derau pada sensor low-end.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--secondary);">
+                            <strong>Benchmarking YOLO Nano Edge:</strong> Shakya et al. (2026), Alqahtani et al. (2026), Silva et al. (2026), Sapkota et al. (2026) — Menyoroti trade-off mAP & latensi YOLOv10/YOLO26 NMS-free.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--accent);">
+                            <strong>Robustness Noise/Corruptions:</strong> Bakir et al. (2023), Gholinavaz et al. (2025), Adli et al. (2025), Apostolidis & Papakostas (2025) — Menguji derau pada domain remote sensing/underwater, bukan rintangan harian tunanetra.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title" style="color: var(--warning);"><i data-lucide="git-pull-request" style="color: var(--warning);"></i> 3 Research Gap Utama</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.81rem;">
+                        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); padding: 0.55rem; border-radius: 6px;">
+                            <strong style="color: #fbbf24;">Gap 1 (Spesifikasi Domain Objek):</strong> Evaluasi asistif terdahulu bertumpu pada dataset umum tanpa menyaring rintangan fisikal vital (Manusia, Mobil, Kursi, Tiang).
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); padding: 0.55rem; border-radius: 6px;">
+                            <strong style="color: #fbbf24;">Gap 2 (Keterputusan Assistive vs Robustness):</strong> Sistem asistif hanya fokus pada audio & usability, sedangkan studi noise robustness terbatas pada non-assistive domain (traffic/underwater).
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); padding: 0.55rem; border-radius: 6px;">
+                            <strong style="color: #fbbf24;">Gap 3 (Metrik Terintegrasi Multidimensi):</strong> Belum ada formula komposit seperti <em>Efficiency Score</em> yang mengevaluasi mAP baseline, presisi false positive, ketahanan noise, dan throughput FPS secara bersamaan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: BAB II - LANDASAN TEORI MODEL YOLO NANO -->
+        <section class="slide" id="slide-5">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="cpu"></i> BAB II — LANDASAN TEORI</div>
+                <h2 class="slide-title">Landasan Teori Evolusi 5 Arsitektur Model YOLO Nano</h2>
+                <p class="slide-subtitle">Inovasi Feature Extraction, Decoupled Head, & Pipeline NMS-Free Training</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="layers"></i> Arsitektur Generasi YOLO Nano</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px;">
+                            <strong style="color: var(--primary-light);">YOLOv8n:</strong> Decoupled Head & Anchor-Free Detection. Menggunakan modul C2f untuk efisiensi ekstraksi fitur spasial.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px;">
+                            <strong style="color: var(--secondary);">YOLOv9t:</strong> Programmable Gradient Information (PGI) & GELAN block. Mencegah kehilangan informasi pada jaringan dalam.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px;">
+                            <strong style="color: var(--accent);">YOLOv10n:</strong> Dual Assignments for NMS-Free Training. Mengeliminasi overhead kompetisi NMS pada tahap post-processing.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px;">
+                            <strong style="color: var(--warning);">YOLO11n:</strong> C3k2 block & SPPF backbone. Meningkatkan fitur representasi objek skala kecil/beragam.
+                        </div>
+                        <div style="background: rgba(16, 185, 129, 0.12); padding: 0.45rem 0.65rem; border-radius: 6px; border: 1px solid var(--primary);">
+                            <strong style="color: var(--primary-light);">YOLO26n:</strong> Arsitektur ultra-modern dengan Spatial-Temporal Alignment Layer (STAL), optimizer MuSGD, & NMS-Free inference pipeline.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title"><i data-lucide="zap"></i> Signifikansi Eliminasi Overhead NMS</div>
+                    <div class="card-text">
+                        <p>Non-Maximum Suppression (NMS) tradisional membutuhkan komputasi berulang untuk eliminasi bounding box duplikat, yang menjadi bottleneck pada peranti edge.</p>
+                        <div style="margin-top: 0.75rem; background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--primary);">
+                            <strong style="color: var(--primary-light);">Keunggulan YOLOv10n & YOLO26n:</strong>
+                            <p style="font-size: 0.82rem; margin-top: 0.3rem;">Menerapkan pelatihaan <em>NMS-Free</em> yang secara langsung menghasilkan inferensi bounding box satu per satu, memotong latensi end-to-end hingga <strong>15-25 ms per frame</strong> pada deployment mobile.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: BAB II - GAUSSIAN NOISE & PROTOKOL gRPC -->
+        <section class="slide" id="slide-6">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="radio"></i> BAB II — LANDASAN TEORI</div>
+                <h2 class="slide-title">Landasan Teori Gaussian Noise & Streaming gRPC</h2>
+                <p class="slide-subtitle">Pemodelan Distorsi Sensor Kamera & Arsitektur Komunikasi Real-Time Edge</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="activity"></i> Formulasi Matematis Gaussian Noise (AWGN)</div>
+                    <p class="card-text">
+                        Derau statistik Additive White Gaussian Noise (AWGN) dimodelkan melalui fungsi kepadatan probabilitas (PDF) distribusi normal:
+                    </p>
+                    <div style="background: rgba(0,0,0,0.5); font-family: var(--font-mono); padding: 0.65rem; border-radius: 6px; border: 1px solid var(--border-card); margin: 0.6rem 0; text-align: center; color: var(--primary-light); font-size: 0.9rem;">
+                        $P(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$
+                    </div>
+                    <div style="font-size: 0.81rem; color: var(--text-muted); line-height: 1.5;">
+                        <p>• <strong>$\mu = 0$:</strong> Derau bersifat netral (zero-mean noise).</p>
+                        <p>• <strong>$\sigma \in \{0, 5, 10, 15, 20\}$:</strong> Variansi yang menyimulasikan peningkatan derau dari kondisi indoor terang hingga malam gelap berbayang.</p>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title"><i data-lucide="server"></i> Arsitektur Streaming Direct gRPC</div>
+                    <div class="card-text">
+                        <p>Protokol gRPC (Google Remote Procedure Call) dipilih sebagai tulang punggung komunikasi aplikasi TemanDifa untuk transmisi video frame real-time.</p>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.65rem; font-size: 0.81rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 0.45rem; border-radius: 6px;">
+                                <strong>HTTP/2 Multiplexing:</strong> Memungkinkan transmisi stream data dua arah secara simultan tanpa overhead handshake ulang.
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 0.45rem; border-radius: 6px;">
+                                <strong>Protocol Buffers (Protobuf):</strong> Serialisasi data biner yang sangat cepat & hemat bandwidth dibanding JSON/REST.
+                            </div>
+                            <div style="background: rgba(16, 185, 129, 0.1); padding: 0.45rem; border-radius: 6px; border: 1px solid var(--primary); color: var(--primary-light);">
+                                <strong>Overhead Jaringan Rendah:</strong> Menjaga overhead latensi komunikasi tetap stabil pada rentang <strong>$\approx 35\text{ ms}$</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: BAB III - METODOLOGI DSR -->
+        <section class="slide" id="slide-7">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="layers"></i> BAB III — METODOLOGI</div>
+                <h2 class="slide-title">Kerangka Penelitian Design Science Research (DSR)</h2>
+                <p class="slide-subtitle">Pendekatan Sistematis Pengembangan & Evaluasi Artifact Sistem Asistif</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="git-merge"></i> 6 Tahapan Framework DSR</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--primary);">
+                            <strong>1. Identification of Problem:</strong> Hambatan navigasi tunanetra & kerentanan noise pada CV.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--secondary);">
+                            <strong>2. Define Objectives of Solution:</strong> Menemukan model YOLO nano dengan ES tinggi & tahan noise.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--accent);">
+                            <strong>3. Design & Development:</strong> Preprocessing dataset COCO val2017 & skenario injeksi Gaussian noise.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--warning);">
+                            <strong>4. Demonstration & Testing:</strong> Dual Testing (Pengujian A: Colab GPU T4 & Pengujian B: TemanDifa App).
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--primary-light);">
+                            <strong>5. Evaluation:</strong> Evaluasi mAP, RI, AUDC, ES, & Uji Statistik (ANOVA / Kruskal-Wallis).
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.45rem 0.65rem; border-radius: 6px; border-left: 3px solid #fff;">
+                            <strong>6. Communication:</strong> Penyusunan laporan Skripsi & Publikasi Ilmiah.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title"><i data-lucide="cpu"></i> Dual-Environment Architecture</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.4rem;">
+                        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--primary); padding: 0.75rem; border-radius: 8px;">
+                            <div style="font-weight: 700; color: var(--primary-light); font-size: 0.85rem;">PENGUJIAN A: BENCHMARK EXPERIMENTAL</div>
+                            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+                                Lingkungan GPU Colab T4 (16GB VRAM, Intel Xeon CPU, PyTorch). Evaluasi 5 model YOLO nano pada dataset 2.290 citra dengan 5 level Gaussian noise ($\sigma \in \{0, 5, 10, 15, 20\}$).
+                            </div>
+                        </div>
+                        <div style="background: rgba(6, 182, 212, 0.1); border: 1px solid var(--secondary); padding: 0.75rem; border-radius: 8px;">
+                            <div style="font-weight: 700; color: var(--secondary); font-size: 0.85rem;">PENGUJIAN B: INTEGRASI EDGE APLIKASI</div>
+                            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+                                Pengujian real-time pada arsitektur aplikasi TemanDifa via <strong>gRPC direct protocol</strong> (1.500 iterasi frame per $\sigma$). Mengukur Transaction Reliability, Latensi Inferensi, gRPC Overhead, & End-to-End FPS.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: BAB III - DATASET & INJEKSI NOISE -->
+        <section class="slide" id="slide-8">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="database"></i> BAB III — DATASET & EKSPERIMEN</div>
+                <h2 class="slide-title">Dataset Navigasi & Skenario Derau Visual</h2>
+                <p class="slide-subtitle">Penyaringan Kategori Objek Rintangan COCO val2017 & Formulasi Gaussian Noise</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="filter"></i> Dataset Navigasi Tunanetra</div>
+                    <p class="card-text" style="margin-bottom: 0.6rem;">
+                        Disaring dari <strong>MS COCO val2017</strong> menjadi 4 kategori rintangan utama yang paling vital untuk mobilitas fisik tunanetra:
+                    </p>
+                    <div class="grid-2" style="gap: 0.45rem; margin-top: 0.4rem;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 6px; text-align: center;">
+                            <div style="color: var(--primary); font-weight: 700; font-size: 0.85rem;">👤 Manusia (Person)</div>
+                            <div style="font-size: 0.72rem; color: var(--text-dim);">Pejalan kaki / rintangan bergerak</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 6px; text-align: center;">
+                            <div style="color: var(--secondary); font-weight: 700; font-size: 0.85rem;">🚗 Mobil (Car)</div>
+                            <div style="font-size: 0.72rem; color: var(--text-dim);">Kendaraan lalu lintas</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 6px; text-align: center;">
+                            <div style="color: var(--accent); font-weight: 700; font-size: 0.85rem;">🪑 Kursi (Chair)</div>
+                            <div style="font-size: 0.72rem; color: var(--text-dim);">Rintangan perabot indoor</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 6px; text-align: center;">
+                            <div style="color: var(--warning); font-weight: 700; font-size: 0.85rem;">🛑 Tiang/Rambu (Stop Sign)</div>
+                            <div style="font-size: 0.72rem; color: var(--text-dim);">Objek statis jalan</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.65rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                        Total Evaluasi: <strong>2.290 Citra Tersaring</strong>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title"><i data-lucide="sliders"></i> Injeksi Gaussian Noise ($\sigma$)</div>
+                    <div class="table-container" style="margin-top: 0.4rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level $\sigma$</th>
+                                    <th>Kategori Derau</th>
+                                    <th>Simulasi Kondisi Visual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$\sigma = 0$</td><td>Normal / Clean</td><td>Pencahayaan ideal, sensor tajam</td></tr>
+                                <tr><td>$\sigma = 5$</td><td>Derau Sangat Rendah</td><td>Sensor kamera standar, indoor terang</td></tr>
+                                <tr><td>$\sigma = 10$</td><td>Derau Sedang</td><td>Pencahayaan sore / redup</td></tr>
+                                <tr><td>$\sigma = 15$</td><td>Derau Tinggi</td><td>Kamera low-end, cuaca berkabut</td></tr>
+                                <tr><td>$\sigma = 20$</td><td>Derau Sangat Berat</td><td>Malam hari / sensor ISO tinggi</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: BAB III - FORMULASI METRIK EVALUASI -->
+        <section class="slide" id="slide-9">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="calculator"></i> BAB III — FORMULASI FORMAL</div>
+                <h2 class="slide-title">Formulasi Metrik Evaluasi & Efficiency Score</h2>
+                <p class="slide-subtitle">Kerangka Penilaian Kuantitatif Multidimensi</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="activity"></i> Metrik Kinerja Dasar & Ketahanan</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.82rem;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 0.55rem; border-radius: 6px;">
+                            <strong style="color: var(--primary-light);">Precision & Recall:</strong> Precision menekan <em>false positive</em> (alarm palsu), Recall mencegah <em>false negative</em> (rintangan terlewat).
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 0.55rem; border-radius: 6px;">
+                            <strong style="color: var(--secondary);">Robustness Index (RI):</strong> Mengukur persentase retensi performa mAP saat terinjeksi noise dibanding kondisi bersih ($\sigma=0$):
+                            <div style="font-family: var(--font-mono); margin-top: 0.2rem; color: var(--secondary); text-align: center;">$RI(\sigma) = \frac{mAP_\sigma}{mAP_0} \times 100\%$</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 0.55rem; border-radius: 6px;">
+                            <strong style="color: var(--accent);">Area Under Degradation Curve (AUDC):</strong> Integrasi trapesium kurva degradasi $mAP@50$ sepanjang rentang $\sigma \in [0, 20]$.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title" style="color: var(--primary-light);"><i data-lucide="star"></i> Composite Efficiency Score (ES)</div>
+                    <p class="card-text">
+                        Persamaan komposit untuk menentukan 1 model optimal rekomendasi untuk aplikasi TemanDifa:
+                    </p>
+                    <div style="background: rgba(0,0,0,0.5); font-family: var(--font-mono); padding: 0.65rem; border-radius: 8px; border: 1px solid var(--primary); margin: 0.65rem 0; text-align: center; color: #fff; font-size: 0.9rem;">
+                        $ES = 0,4 \cdot mAP_{norm} + 0,4 \cdot RI_{norm} + 0,2 \cdot FPS_{norm}$
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+                        <ul style="padding-left: 1.2rem;">
+                            <li><strong>$mAP_{norm}$ (Bobot 40%):</strong> Akurasi dasar pada citra bersih.</li>
+                            <li><strong>$RI_{norm}$ (Bobot 40%):</strong> Ketahanan rata-rata terhadap derau visual.</li>
+                            <li><strong>$FPS_{norm}$ (Bobot 20%):</strong> Kecepatan throughput inferensi mentah.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: HASIL 1 - KONDISI NORMAL -->
+        <section class="slide" id="slide-10">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="bar-chart-2"></i> BAB IV — HASIL PENELITIAN</div>
+                <h2 class="slide-title">Hasil Pengujian 1: Performa Citra Normal ($\sigma = 0$)</h2>
+                <p class="slide-subtitle">Perbandingan Akurasi Baseline, Presisi, Recall, dan Throughput FPS</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="table"></i> Data Kuantitatif Baseline ($\sigma=0$)</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>mAP@50</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>FPS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>YOLO11n</strong></td>
+                                    <td><span class="badge badge-success">0,4849</span></td>
+                                    <td>0,7729</td>
+                                    <td><span class="badge badge-success">0,5089</span></td>
+                                    <td>48,45</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv8n</td>
+                                    <td>0,4834</td>
+                                    <td>0,7450</td>
+                                    <td>0,5068</td>
+                                    <td>49,40</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv9t</td>
+                                    <td>0,4751</td>
+                                    <td>0,7519</td>
+                                    <td>0,4947</td>
+                                    <td>35,62</td>
+                                </tr>
+                                <tr class="winner-row">
+                                    <td><strong>YOLO26n</strong></td>
+                                    <td>0,4677</td>
+                                    <td><span class="badge badge-cyan">0,7974</span></td>
+                                    <td>0,4829</td>
+                                    <td>55,25</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>YOLOv10n</strong></td>
+                                    <td>0,4469</td>
+                                    <td>0,7816</td>
+                                    <td>0,4602</td>
+                                    <td><span class="badge badge-purple">57,09</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.4rem;">
+                        *Seluruh model melampaui standar kecepatan real-time minimum (30 FPS).
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i data-lucide="pie-chart"></i> Visualisasi Perbandingan Baseline</div>
+                    <div class="chart-wrapper">
+                        <canvas id="chartNormal"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: HASIL 2 - KETAHANAN NOISE -->
+        <section class="slide" id="slide-11">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="shield-alert"></i> BAB IV — HASIL PENELITIAN</div>
+                <h2 class="slide-title">Hasil Pengujian 2: Ketahanan Injeksi Gaussian Noise</h2>
+                <p class="slide-subtitle">Kurva Degradasi mAP@50 & Retensi Robustness Index ($RI_{mean}$)</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="trending-down"></i> Kurva Degradasi Performansi</div>
+                    <div class="chart-wrapper">
+                        <canvas id="chartDegradation"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i data-lucide="shield-check"></i> Indeks Ketahanan & AUDC</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>RI ($\sigma=5$)</th>
+                                    <th>RI ($\sigma=20$)</th>
+                                    <th>$RI_{mean}$</th>
+                                    <th>AUDC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="winner-row">
+                                    <td><strong>YOLOv10n</strong></td>
+                                    <td>86,50%</td>
+                                    <td><span class="badge badge-success">82,68%</span></td>
+                                    <td><span class="badge badge-success">89,72%</span></td>
+                                    <td>8,2130</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>YOLO26n</strong></td>
+                                    <td>85,96%</td>
+                                    <td>80,79%</td>
+                                    <td><span class="badge badge-cyan">89,02%</span></td>
+                                    <td>8,5513</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv9t</td>
+                                    <td>86,76%</td>
+                                    <td>79,38%</td>
+                                    <td>88,95%</td>
+                                    <td>8,6975</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLO11n</td>
+                                    <td>84,99%</td>
+                                    <td>79,00%</td>
+                                    <td>88,24%</td>
+                                    <td><span class="badge badge-purple">8,8117</span></td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv8n</td>
+                                    <td>84,83%</td>
+                                    <td>76,42%</td>
+                                    <td>87,16%</td>
+                                    <td>8,7126</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 0.6rem; padding: 0.5rem;">
+                        <p style="font-size: 0.8rem;"><strong>Temuan Utama:</strong> YOLOv10n & YOLO26n menunjukkan retensi ketahanan ($RI_{mean}$) tertinggi (~89%), sedangkan YOLOv8n mengalami penurunan paling tajam pada $\sigma=20$.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: HASIL 3 - UJI STATISTIK -->
+        <section class="slide" id="slide-12">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="binary"></i> BAB IV — VALIDASI HIPOTESIS</div>
+                <h2 class="slide-title">Hasil Uji Signifikansi Statistik & Uji Hipotesis</h2>
+                <p class="slide-subtitle">Pembuktian Formal Perbedaan Performa & Ketahanan Antar Model ($p < 0,05$)</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="check-square"></i> Tabel Uji Hipotesis Statistik</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level $\sigma$</th>
+                                    <th>Metode Uji</th>
+                                    <th>Nilai Statistik</th>
+                                    <th>p-value</th>
+                                    <th>Kesimpulan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>$\sigma = 0$</td>
+                                    <td>Kruskal-Wallis</td>
+                                    <td>H = 18,4394</td>
+                                    <td>0,0010</td>
+                                    <td><span class="badge badge-success">Signifikan</span></td>
+                                </tr>
+                                <tr>
+                                    <td>$\sigma = 5$</td>
+                                    <td>One-Way ANOVA</td>
+                                    <td>F = 20,5127</td>
+                                    <td>7,56 × 10⁻⁷</td>
+                                    <td><span class="badge badge-success">Signifikan</span></td>
+                                </tr>
+                                <tr>
+                                    <td>$\sigma = 10$</td>
+                                    <td>Kruskal-Wallis</td>
+                                    <td>H = 13,9938</td>
+                                    <td>0,0073</td>
+                                    <td><span class="badge badge-success">Signifikan</span></td>
+                                </tr>
+                                <tr>
+                                    <td>$\sigma = 15$</td>
+                                    <td>Kruskal-Wallis</td>
+                                    <td>H = 12,7089</td>
+                                    <td>0,0128</td>
+                                    <td><span class="badge badge-success">Signifikan</span></td>
+                                </tr>
+                                <tr>
+                                    <td>$\sigma = 20$</td>
+                                    <td>Kruskal-Wallis</td>
+                                    <td>H = 13,0486</td>
+                                    <td>0,0110</td>
+                                    <td><span class="badge badge-success">Signifikan</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title"><i data-lucide="file-check"></i> Interpretasi Asumsi & Inferensi</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.83rem; color: var(--text-muted);">
+                        <li style="display: flex; gap: 0.5rem;">
+                            <span style="color: var(--primary);">✓</span>
+                            <span><strong>Uji Asumsi Normalitas (Shapiro-Wilk) & Homogenitas Varians (Levene):</strong> Memastikan pemilihan statistik parametrik / non-parametrik yang valid.</span>
+                        </li>
+                        <li style="display: flex; gap: 0.5rem;">
+                            <span style="color: var(--primary);">✓</span>
+                            <span><strong>Penolakan Hipotesis Nol ($H_0$):</strong> Karena seluruh $p\text{-value} < 0,05$, terbukti secara ilmiah bahwa variasi performa & ketahanan antar arsitektur YOLO nano bersifat <strong>signifikan secara statistik</strong> (bukan kebetulan).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: MODEL OPTIMAL - EFFICIENCY SCORE -->
+        <section class="slide" id="slide-13">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="trophy"></i> BAB IV — SELEKSI REKOMENDASI</div>
+                <h2 class="slide-title">Penentuan Model Optimal: Efficiency Score (ES)</h2>
+                <p class="slide-subtitle">YOLO26n Terpilih Sebagai Model Terbaik Berdasarkan Evaluasi Multidimensi</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="award"></i> Tabel Pemeringkatan Efficiency Score</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>mAP_norm</th>
+                                    <th>RI_norm</th>
+                                    <th>FPS_norm</th>
+                                    <th>Efficiency Score</th>
+                                    <th>Peringkat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="winner-row">
+                                    <td><strong>YOLO26n</strong></td>
+                                    <td>0,7792</td>
+                                    <td>0,7242</td>
+                                    <td>0,8840</td>
+                                    <td><span class="badge badge-success">0,7782</span></td>
+                                    <td>🥇 <strong>Peringkat 1</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>YOLO11n</td>
+                                    <td>1,0000</td>
+                                    <td>0,4214</td>
+                                    <td>0,8918</td>
+                                    <td><span class="badge badge-cyan">0,7469</span></td>
+                                    <td>🥈 Peringkat 2</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv10n</td>
+                                    <td>0,0000</td>
+                                    <td>1,0000</td>
+                                    <td>1,0000</td>
+                                    <td>0,6000</td>
+                                    <td>🥉 Peringkat 3</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv9t</td>
+                                    <td>0,7388</td>
+                                    <td>0,6974</td>
+                                    <td>0,0000</td>
+                                    <td>0,5745</td>
+                                    <td>Peringkat 4</td>
+                                </tr>
+                                <tr>
+                                    <td>YOLOv8n</td>
+                                    <td>0,8377</td>
+                                    <td>0,0000</td>
+                                    <td>0,9528</td>
+                                    <td>0,5256</td>
+                                    <td>Peringkat 5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i data-lucide="pie-chart"></i> Visualisasi Composite ES</div>
+                    <div class="chart-wrapper">
+                        <canvas id="chartES"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 0.6rem;">
+                <p><strong>Alasan Kemenangan YOLO26n (ES = 0,7782):</strong> Keseimbangan terbaik antara akurasi ($mAP_{norm}=0.7792$), penekanan false positive (Precision <strong>79,74%</strong>), ketahanan derau ($89,02\%$), dan throughput (<strong>55,25 FPS</strong>).</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 14: INTEGRASI PADA APLIKASI TEMANDIFA -->
+        <section class="slide" id="slide-14">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="smartphone"></i> BAB IV — DEPLOYMENT REAL-TIME</div>
+                <h2 class="slide-title">Pengujian Integrasi pada Aplikasi "TemanDifa"</h2>
+                <p class="slide-subtitle">Validasi Operational Deployment via Protokol Direct gRPC (1.500 Iterasi Frame per $\sigma$)</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="check-circle-2"></i> Keandalan & Latensi System End-to-End</div>
+                    <div class="grid-2" style="margin-bottom: 0.6rem;">
+                        <div class="metric-card card card-highlight">
+                            <div class="metric-label">Keberhasilan Transaksi</div>
+                            <div class="metric-value" style="color: var(--primary-light);">100%</div>
+                            <div class="metric-sub">1500 / 1500 Frame Selesai</div>
+                        </div>
+                        <div class="metric-card card">
+                            <div class="metric-label">End-to-End Latency</div>
+                            <div class="metric-value" style="color: var(--secondary);">135.8 ms</div>
+                            <div class="metric-sub">Rata-rata 6,40 - 7,36 FPS</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level $\sigma$</th>
+                                    <th>Inferensi (ms)</th>
+                                    <th>gRPC Overhead (ms)</th>
+                                    <th>Round-Trip (ms)</th>
+                                    <th>End-to-End FPS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$\sigma = 0$</td><td>120,86</td><td>35,34</td><td>156,20</td><td>6,40 FPS</td></tr>
+                                <tr><td>$\sigma = 5$</td><td>104,15</td><td>34,60</td><td>138,75</td><td>7,21 FPS</td></tr>
+                                <tr><td>$\sigma = 10$</td><td>101,20</td><td>34,60</td><td>135,80</td><td>7,36 FPS</td></tr>
+                                <tr><td>$\sigma = 15$</td><td>103,15</td><td>35,20</td><td>138,35</td><td>7,23 FPS</td></tr>
+                                <tr><td>$\sigma = 20$</td><td>106,24</td><td>35,62</td><td>141,86</td><td>7,05 FPS</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i data-lucide="activity"></i> Tren Objek Terdeteksi per Frame</div>
+                    <div class="chart-wrapper">
+                        <canvas id="chartIntegration"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 15: BAB IV - PEMBAHASAN & IMPLIKASI -->
+        <section class="slide" id="slide-15">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="message-square"></i> BAB IV — DISKUSI & IMPLIKASI</div>
+                <h2 class="slide-title">Pembahasan & Implikasi Arsitektural Edge AI</h2>
+                <p class="slide-subtitle">Urgensi Penekanan False Positive & Komparasi Literatur Terdahulu</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card card-highlight">
+                    <div class="card-title" style="color: var(--primary-light);"><i data-lucide="shield-check"></i> Urgensi Presisi Bagi Tunanetra</div>
+                    <div class="card-text">
+                        <p>Pada aplikasi asistif navigasi tunanetra, <strong>kesalahan deteksi positif palsu (False Positive)</strong> lebih berbahaya dibanding ketidakpastian minor.</p>
+                        <p style="margin-top: 0.6rem;">Umpan balik suara yang sering memberikan alarm palsu dapat menyebabkan kepanikan atau desensitisasi pengguna tunanetra terhadap rintangan nyata.</p>
+                        <div style="margin-top: 0.85rem; background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--primary);">
+                            <strong style="color: var(--primary-light);">Keunggulan YOLO26n:</strong> Meraih <strong>Precision 79,74%</strong> (tertinggi di antara seluruh model), memberikan jaminan keamanan proteksi maksimal bagi aplikasi TemanDifa.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i data-lucide="book-open"></i> Komparasi Literatur & Trade-off gRPC</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.83rem; color: var(--text-muted);">
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.65rem; border-radius: 8px;">
+                            <strong style="color: var(--secondary);">Konfirmasi temuan Vaishali et al. (2026):</strong> Menegaskan kelayakan detektor ringan real-time untuk asistif, namun skripsi ini memperluas uji keandalan derau hingga $\sigma=20$.
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.65rem; border-radius: 8px;">
+                            <strong style="color: var(--accent);">Overhead Komunikasi gRPC:</strong> Pengujian B mengonfirmasi overhead gRPC yang sangat efisien dan konsisten ($\approx 35\text{ ms}$), menjamin stabilitas streaming video frame mobile.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 16: BAB V - KESIMPULAN -->
+        <section class="slide" id="slide-16">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="check-square"></i> BAB V — KESIMPULAN</div>
+                <h2 class="slide-title">Kesimpulan Utama Skripsi</h2>
+                <p class="slide-subtitle">Rangkuman Temuan Ilmiah Skripsi Berdasarkan Rumusan Masalah</p>
+            </div>
+            <div class="slide-body grid-3">
+                <div class="card">
+                    <div class="card-title"><i data-lucide="award"></i> 1. Baseline Normal</div>
+                    <div class="card-text">
+                        <p>Pada kondisi bersih ($\sigma=0$), YOLO11n meraih mAP@50 tertinggi (0,4849), YOLOv10n paling cepat (57,09 FPS), dan <strong>YOLO26n meraih Precision tertinggi (0,7974)</strong>.</p>
+                    </div>
+                </div>
+                <div class="card card-highlight">
+                    <div class="card-title" style="color: var(--primary-light);"><i data-lucide="shield-check"></i> 2. Ketahanan Noise</div>
+                    <div class="card-text">
+                        <p>Seluruh model mengalami degradasi; namun YOLOv10n dan <strong>YOLO26n paling tahan derau</strong> dengan $RI_{mean} \approx 89\%$. Uji statistik mengonfirmasi perbedaan antar model signifikan ($p < 0,05$).</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--secondary);"><i data-lucide="smartphone" style="color: var(--secondary);"></i> 3. Rekomendasi Optimal</div>
+                    <div class="card-text">
+                        <p><strong>YOLO26n terpilih sebagai model optimal (ES = 0,7782)</strong> dan berhasil diintegrasikan pada aplikasi TemanDifa dengan <strong>keandalan 100%</strong> & latensi 135,80 - 156,20 ms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 17: BAB V - SARAN PENELITIAN -->
+        <section class="slide" id="slide-17">
+            <div class="slide-header">
+                <div class="slide-tag"><i data-lucide="lightbulb"></i> BAB V — SARAN</div>
+                <h2 class="slide-title">Saran & Rekomendasi Pengembangan Masa Depan</h2>
+                <p class="slide-subtitle">Arahan Pengayaan Riset & Optimisasi Teknologi Asistif Navigasi</p>
+            </div>
+            <div class="slide-body grid-2">
+                <div class="card">
+                    <div class="card-title" style="color: var(--secondary);"><i data-lucide="database" style="color: var(--secondary);"></i> Dataset & Augmentasi Model</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.83rem; color: var(--text-muted);">
+                        <li style="display: flex; gap: 0.5rem;">
+                            <span style="color: var(--secondary);">•</span>
+                            <span><strong>Dataset Navigasi Lokal:</strong> Pengumpulan dataset khusus lingkungan jalan & trotoar Indonesia untuk tunanetra.</span>
+                        </li>
+                        <li style="display: flex; gap: 0.5rem;">
+                            <span style="color: var(--secondary);">•</span>
+                            <span><strong>Fine-Tuning Noise Augmentation:</strong> Pelatihan model dengan augmentasi derau visual (Gaussian, Motion Blur, Low-Light) untuk meningkatkan ketahanan dasar.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-title" style="color: var(--primary-light);"><i data-lucide="cpu"></i> Edge Quantization & Multimodal</div>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.83rem; color: var(--text-main);">
+                        <li style="display: flex; gap: 0.5rem;">
+                            <span style="color: var(--primary);">•</span>
+                            <span><strong>Optimisasi Edge Quantization:</strong> Konversi model ke format TensorRT / ONNX Runtime / TFLite FP16/INT8 untuk inferensi langsung On-Device.</span>
+                        </li>
+                        <li style="display: flex; gap: 0.5rem;">
+                            <span style="color: var(--primary);">•</span>
+                            <span><strong>Sensor Multimodal:</strong> Integrasi estimasi jarak berbasis Depth Camera / LiDAR smartphone.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 18: Q&A / TERIMA KASIH -->
+        <section class="slide hero-slide" id="slide-18">
+            <div class="hero-content">
+                <div class="slide-tag">
+                    <i data-lucide="sparkles"></i> SESI DISKUSI & TANYA JAWAB
+                </div>
+                <h1 class="hero-title" style="font-size: 3.2rem;">
+                    TERIMA KASIH
+                </h1>
+                <p style="font-size: 1.15rem; color: var(--primary-light); margin-bottom: 1.8rem; font-weight: 600;">
+                    Demikian Presentasi Skripsi "Analisis Performa & Ketahanan Model Deep Learning TemanDifa"
+                </p>
+
+                <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center; padding: 1.35rem;">
+                    <div style="font-weight: 700; font-size: 1.05rem; color: #fff;">Umi Inayatul Hidayah</div>
+                    <div style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.2rem;">NIM: 221111012 — Program Studi Informatika</div>
+                    <div style="color: var(--primary); font-size: 0.83rem; margin-top: 0.4rem;">Universitas Nahdlatul Ulama Yogyakarta</div>
+                </div>
+
+                <div style="margin-top: 2rem; font-size: 0.88rem; color: var(--text-dim);">
+                    Mohon arahan, masukan, dan saran dari Dewan Penguji & Dosen Pembimbing.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="bottom-bar">
+        <div class="presenter-info">
+            <span><strong>Sidang Skripsi:</strong> Umi Inayatul Hidayah</span>
+            <span>•</span>
+            <span style="color: var(--primary-light);">Model Terpilih: YOLO26n (ES: 0.7782)</span>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-nav" id="btnPrev" onclick="prevSlide()"><i data-lucide="chevron-left"></i> SEBELUMNYA</button>
+            <button class="btn-nav" id="btnNext" onclick="nextSlide()">SELANJUTNYA <i data-lucide="chevron-right"></i></button>
+        </div>
+    </footer>
+
+    <!-- Speaker Notes Drawer (Press 'N') -->
+    <div class="notes-panel" id="notesPanel">
+        <div class="notes-header">
+            <i data-lucide="message-square"></i> CATATAN PRESENTASI DEWAN PENGUJI (SPEAKER NOTES)
+        </div>
+        <div class="notes-body" id="notesContent">
+            Pilih slide untuk melihat catatan presentasi.
+        </div>
+    </div>
+
+    <!-- Modal Table of Contents (Press 'M') -->
+    <div class="modal" id="modalToc">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title"><i data-lucide="grid"></i> Daftar Slide Presentasi Sidang (18 Slide)</div>
+                <button class="close-modal" onclick="toggleModal('modalToc')">&times;</button>
+            </div>
+            <div class="toc-grid" id="tocGrid">
+                <!-- Dynamically Populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // Speaker notes repository for each of the 18 slides
+        const speakerNotes = {
+            1: "Selamat pagi/siang Bapak/Ibu Dewan Penguji dan Dosen Pembimbing. Terima kasih atas kesempatan yang diberikan. Nama saya Umi Inayatul Hidayah, NIM 221111012 dari Prodi Informatika. Hari ini saya akan mempresentasikan hasil penelitian skripsi saya yang berjudul 'Analisis Performa dan Ketahanan Model Deep Learning untuk Real-Time Object Detection Berbasis Gaussian Noise pada Aplikasi TemanDifa'.",
+            2: "Bab I - Latar belakang penelitian ini berangkat dari hambatan navigasi tunanetra. Aplikasi TemanDifa dikembangkan sebagai teknologi asistif pendeteksi objek real-time dengan output suara. Namun, pada penggunaan nyata, pencahayaan buruk dan kamera low-end menghasilkan Gaussian Noise yang merusak akurasi model deep learning. Oleh karena itu, ketahanan derau model perlu diuji secara komprehensif.",
+            3: "Bab I - Rumusan masalah utama berfokus pada evaluasi 5 varian YOLO Nano (v8n, v9t, v10n, 11n, 26n) pada citra normal dan terinjeksi noise, penentuan model optimal dengan Efficiency Score, serta uji keandalan deployment real-time pada TemanDifa. Batasan masalah memfokuskan pada 4 kategori objek vital tunanetra (manusia, mobil, kursi, tiang) dari dataset COCO val2017.",
+            4: "Bab II - Tinjauan Pustaka mengkaji 3 kelompok literatur: teknologi asistif tunanetra, benchmarking YOLO nano edge, serta ketahanan noise. Kami mengidentifikasi 3 Research Gaps utama: 1) Ketiadaan penyaringan khusus 4 kategori objek vital tunanetra, 2) Keterputusan antara evaluasi asistif dan evaluasi noise robustness, serta 3) Ketiadaan metrik terintegrasi multidimensi.",
+            5: "Bab II - Landasan Teori menguraikan evolusi 5 model YOLO nano (v8n, v9t, v10n, 11n, 26n). Menyoroti inovasi NMS-free training pada v10n & YOLO26n (dengan STAL & MuSGD) yang secara signifikan memotong overhead latensi post-processing sebesar 15-25 ms.",
+            6: "Bab II - Landasan Teori menguraikan Additive White Gaussian Noise (AWGN) dengan formulasi PDF P(x), serta arsitektur streaming gRPC (HTTP/2 & Protobuf) yang menjamin latensi jaringan rendah (~35 ms).",
+            7: "Bab III - Metodologi menggunakan Design Science Research (DSR) dengan dual-testing environment. Pengujian A dilakukan di Colab T4 GPU untuk benchmark dataset, sedangkan Pengujian B menguji integrasi langsung aplikasi TemanDifa via gRPC direct protocol.",
+            8: "Bab III - Dataset diambil dari MS COCO val2017 yang disaring menjadi 4 kelas rintangan prioritas navigasi (Manusia, Mobil, Kursi, Tiang/Rambu) dengan total 2.290 citra. Skenario noise menginjeksi Gaussian Noise dengan 5 tingkat standar deviasi (sigma = 0, 5, 10, 15, 20).",
+            9: "Bab III - Formulasi Metrik Evaluasi: Selain mAP, Precision, Recall, dan FPS, penelitian ini menggunakan Robustness Index (RI) untuk retensi performa noise, AUDC untuk luas area degradasi, serta Efficiency Score (ES) komposit (40% mAP_norm, 40% RI_norm, 20% FPS_norm).",
+            10: "Bab IV - Hasil Pengujian Baseline (sigma=0): YOLO11n meraih mAP@50 tertinggi (0.4849), YOLOv10n paling cepat (57.09 FPS), dan YOLO26n menghasilkan Precision tertinggi (0.7974) yang sangat efektif menekan false positive.",
+            11: "Bab IV - Hasil Pengujian Noise: Saat terinjeksi Gaussian noise, seluruh model mengalami degradasi. Namun YOLOv10n dan YOLO26n menunjukkan retensi ketahanan tertinggi (RI_mean ~89%). YOLOv8n mengalami penurunan mAP paling drastis pada noise tinggi (sigma=20).",
+            12: "Bab IV - Uji Signifikansi Statistik: Pengujian hipotesis dengan Shapiro-Wilk, Levene, Kruskal-Wallis, dan One-Way ANOVA menghasilkan p-value < 0.05 pada seluruh tingkatan sigma, membuktikan perbedaan performa & ketahanan antar model bersifat signifikan secara statistik.",
+            13: "Bab IV - Pemilihan Model Optimal: Berdasarkan komposit Efficiency Score, YOLO26n meraih peringkat pertama dengan ES tertinggi (0.7782). YOLO26n terpilih karena memiliki keseimbangan terbaik antara akurasi, penekanan false positive (presisi 79.74%), ketahanan derau 89.02%, dan kecepatan 55.25 FPS.",
+            14: "Bab IV - Pengujian Integrasi TemanDifa: Hasil integrasi langsung pada aplikasi TemanDifa via gRPC menunjukkan keandalan 100% (1500/1500 frame sukses) dengan latensi round-trip end-to-end yang sangat stabil antara 135.80 ms - 156.20 ms (6.40 - 7.36 FPS).",
+            15: "Bab IV - Pembahasan & Implikasi: Penekanan bahwa untuk tunanetra, Precision tinggi (seperti pada YOLO26n 79.74%) sangat krusial agar aplikasi tidak memberikan umpan balik suara alarm palsu yang menyesatkan dan membahayakan keselamatan.",
+            16: "Bab V - Kesimpulan: YOLO26n adalah model paling ideal untuk teknologi asistif TemanDifa karena menyeimbangkan akurasi, presisi false positive, ketahanan noise, dan throughput real-time.",
+            17: "Bab V - Saran: Pengembangan selanjutnya mencakup penggunaan dataset navigasi tunanetra lokal, fine-tuning noise augmentation, edge quantization TensorRT/ONNX INT8, serta sensor multimodal Depth/LiDAR.",
+            18: "Sekian presentasi dari saya. Terima kasih kepada Dosen Pembimbing Restiadi Bayu Taruno, S.T., M.Eng. dan Dewan Penguji. Saya siap menerima masukan, pertanyaan, dan saran."
+        };
+
+        let currentSlide = 1;
+        const totalSlides = 18;
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initCharts();
+            populateToc();
+            updateSlideView();
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    prevSlide();
+                } else if (e.key === 'n' || e.key === 'N') {
+                    toggleNotes();
+                } else if (e.key === 'm' || e.key === 'M') {
+                    toggleModal('modalToc');
+                } else if (e.key === 'f' || e.key === 'F') {
+                    toggleFullscreen();
+                }
+            });
+        });
+
+        function updateSlideView() {
+            document.querySelectorAll('.slide').forEach((slide, idx) => {
+                if (idx + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            document.getElementById('currentSlideNum').innerText = currentSlide;
+            document.getElementById('totalSlideNum').innerText = totalSlides;
+
+            // Progress bar width
+            const progressPct = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+
+            // Enable/disable navigation buttons
+            document.getElementById('btnPrev').disabled = (currentSlide === 1);
+            document.getElementById('btnNext').disabled = (currentSlide === totalSlides);
+
+            // Update speaker notes content
+            document.getElementById('notesContent').innerHTML = speakerNotes[currentSlide] || "Catatan tidak tersedia.";
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideView();
+            }
+        }
+
+        function goToSlide(num) {
+            if (num >= 1 && num <= totalSlides) {
+                currentSlide = num;
+                updateSlideView();
+                closeModals();
+            }
+        }
+
+        function toggleNotes() {
+            document.getElementById('notesPanel').classList.toggle('open');
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('open');
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function populateToc() {
+            const tocContainer = document.getElementById('tocGrid');
+            tocContainer.innerHTML = '';
+            
+            const titles = [
+                "Judul & Identitas Skripsi",
+                "Bab I: Latar Belakang & Urgensi",
+                "Bab I: Rumusan Masalah, Tujuan & Batasan",
+                "Bab II: Tinjauan Pustaka & Research Gap",
+                "Bab II: Landasan Teori 5 Model YOLO Nano",
+                "Bab II: Landasan Teori Noise & gRPC",
+                "Bab III: Kerangka Metodologi (DSR)",
+                "Bab III: Dataset Navigasi & Noise",
+                "Bab III: Formulasi Metrik & ES",
+                "Bab IV: Hasil 1 - Baseline Normal (σ=0)",
+                "Bab IV: Hasil 2 - Ketahanan Noise (σ=5..20)",
+                "Bab IV: Hasil 3 - Uji Signifikansi Statistik",
+                "Bab IV: Model Optimal (Efficiency Score)",
+                "Bab IV: Integrasi Aplikasi TemanDifa",
+                "Bab IV: Pembahasan & Implikasi Edge AI",
+                "Bab V: Kesimpulan Utama",
+                "Bab V: Saran & Rekomendasi Riset",
+                "Sesi Q&A & Penutup"
+            ];
+
+            for (let i = 1; i <= totalSlides; i++) {
+                const item = document.createElement('div');
+                item.className = 'toc-item';
+                item.onclick = () => goToSlide(i);
+                item.innerHTML = `
+                    <span class="toc-num">Slide ${i}</span>
+                    <span class="toc-text">${titles[i-1]}</span>
+                `;
+                tocContainer.appendChild(item);
+            }
+        }
+
+        function initCharts() {
+            // Chart 1: Baseline Normal (Slide 10)
+            const ctxNormal = document.getElementById('chartNormal').getContext('2d');
+            new Chart(ctxNormal, {
+                type: 'bar',
+                data: {
+                    labels: ['YOLO11n', 'YOLOv8n', 'YOLOv9t', 'YOLO26n', 'YOLOv10n'],
+                    datasets: [
+                        {
+                            label: 'mAP@50',
+                            data: [0.4849, 0.4834, 0.4751, 0.4677, 0.4469],
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)'
+                        },
+                        {
+                            label: 'Precision',
+                            data: [0.7729, 0.7450, 0.7519, 0.7974, 0.7816],
+                            backgroundColor: 'rgba(6, 182, 212, 0.8)'
+                        },
+                        {
+                            label: 'Recall',
+                            data: [0.5089, 0.5068, 0.4947, 0.4829, 0.4602],
+                            backgroundColor: 'rgba(139, 92, 246, 0.8)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#9ca3af', font: { family: 'Plus Jakarta Sans' } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' }, min: 0, max: 1.0 }
+                    }
+                }
+            });
+
+            // Chart 2: Noise Degradation Curve (Slide 11)
+            const ctxDegradation = document.getElementById('chartDegradation').getContext('2d');
+            new Chart(ctxDegradation, {
+                type: 'line',
+                data: {
+                    labels: ['σ = 0', 'σ = 5', 'σ = 10', 'σ = 15', 'σ = 20'],
+                    datasets: [
+                        { label: 'YOLO11n', data: [0.4849, 0.4121, 0.3950, 0.3850, 0.3830], borderColor: '#10b981', tension: 0.3, fill: false },
+                        { label: 'YOLOv8n', data: [0.4834, 0.4101, 0.3850, 0.3720, 0.3694], borderColor: '#f59e0b', tension: 0.3, fill: false },
+                        { label: 'YOLOv9t', data: [0.4751, 0.4122, 0.3910, 0.3800, 0.3771], borderColor: '#8b5cf6', tension: 0.3, fill: false },
+                        { label: 'YOLO26n', data: [0.4677, 0.4020, 0.3880, 0.3810, 0.3778], borderColor: '#06b6d4', borderWidth: 3, tension: 0.3, fill: false },
+                        { label: 'YOLOv10n', data: [0.4469, 0.3866, 0.3750, 0.3710, 0.3695], borderColor: '#ef4444', tension: 0.3, fill: false }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#9ca3af', font: { family: 'Plus Jakarta Sans' } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+
+            // Chart 3: Efficiency Score Breakdown (Slide 13)
+            const ctxES = document.getElementById('chartES').getContext('2d');
+            new Chart(ctxES, {
+                type: 'bar',
+                data: {
+                    labels: ['YOLO26n (Terpilih)', 'YOLO11n', 'YOLOv10n', 'YOLOv9t', 'YOLOv8n'],
+                    datasets: [
+                        {
+                            label: 'Efficiency Score (ES)',
+                            data: [0.7782, 0.7469, 0.6000, 0.5745, 0.5256],
+                            backgroundColor: [
+                                'rgba(16, 185, 129, 0.9)',
+                                'rgba(6, 182, 212, 0.6)',
+                                'rgba(139, 92, 246, 0.6)',
+                                'rgba(245, 158, 11, 0.6)',
+                                'rgba(239, 68, 68, 0.6)'
+                            ],
+                            borderColor: [
+                                '#10b981', '#06b6d4', '#8b5cf6', '#f59e0b', '#ef4444'
+                            ],
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' }, min: 0, max: 1.0 }
+                    }
+                }
+            });
+
+            // Chart 4: Integration Latency & Objects Detected (Slide 14)
+            const ctxIntegration = document.getElementById('chartIntegration').getContext('2d');
+            new Chart(ctxIntegration, {
+                type: 'bar',
+                data: {
+                    labels: ['σ = 0', 'σ = 5', 'σ = 10', 'σ = 15', 'σ = 20'],
+                    datasets: [
+                        {
+                            label: 'Rata-rata Objek Terdeteksi / Frame',
+                            data: [0.4760, 0.4180, 0.3947, 0.3733, 0.3480],
+                            backgroundColor: 'rgba(6, 182, 212, 0.7)',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Round-Trip Latency (ms)',
+                            data: [156.20, 138.75, 135.80, 138.35, 141.86],
+                            borderColor: '#10b981',
+                            type: 'line',
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#9ca3af' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { type: 'linear', display: true, position: 'left', ticks: { color: '#9ca3af' } },
+                        y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#10b981' } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
